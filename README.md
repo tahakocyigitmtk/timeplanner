@@ -2,7 +2,7 @@
 
 A desktop app that compares what you planned to do each day with what you actually did, and shows how closely you stick to your plan.
 
-> **Status: design phase.** No code yet. Product and UI decisions are written down as ADRs; implementation starts after the core data model is settled.
+> **Status: design and architecture phase.** No code yet. Product, UI and architecture decisions are written down as ADRs (ADR-001 to ADR-026); implementation starts next.
 
 ## Why
 
@@ -28,11 +28,15 @@ It is also my first project of this kind: I build it in public, record every des
 
 ## Planned tech stack
 
-C# / .NET 10, Avalonia UI 12, CommunityToolkit.Mvvm, EF Core + SQLite. A shared core library with no UI or database dependencies, so other clients can reuse it later.
+C# / .NET 10, Avalonia UI 12, CommunityToolkit.Mvvm, EF Core + SQLite.
+
+## Architecture
+
+Four projects: `Core` (domain, business rules, services, repository interfaces; no UI or database dependencies), `Infrastructure` (EF Core and SQLite), `Desktop` (Avalonia UI and ViewModels) and `Core.Tests`. Dependency direction: Desktop -> Core <- Infrastructure. A shared core means other clients can reuse it later. See [ADR-019](docs/adr/0019-solution-layout-and-dependency-direction.md) onward.
 
 ## Design decisions
 
-All product and UI decisions live in [`docs/adr`](docs/adr/README.md).
+All product, UI and architecture decisions live in [`docs/adr`](docs/adr/README.md).
 
 ## License
 

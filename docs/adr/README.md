@@ -42,3 +42,6 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 - Does the analysis have a category filter in the MVP? (The "By category" breakdown table is in the mockup.)
 - How will a task entered wrongly on a finished day be corrected (ADR-016 closed deletion)? Options: never corrected (a block is added instead), can be undone within a short time (e.g. 24 hours after the day ends), or marked as "entered by mistake" and removed from the score. Suggestion: no correction in the MVP, v1.1 if the need arises.
 - Is it acceptable that the expanded mode covers the stopwatch and the calendar?
+- A task added later on the same day can be given a plan equal to the actual time, which inflates the score. ADR-008 only excludes tasks added after the day ended. Should tasks added today after the fact get a separate marker?
+- Can a task excluded from the score (added late, ADR-008) be moved to another day? ADR-013 and ADR-016 only close moving for scored tasks of a finished day.
+- When the app name is final, revisit the database folder name (ADR-023) and the `TimePlanner.*` project names.
