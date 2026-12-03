@@ -31,6 +31,7 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 - [ADR-021: Domain model](0021-domain-model.md)
 - [ADR-022: Business rules live in the service layer](0022-business-rules-in-service-layer.md)
 - [ADR-023: Persistence with EF Core and SQLite](0023-persistence-ef-core-sqlite.md)
+- [ADR-024: Stopwatch service and recovery after crash or sleep](0024-stopwatch-service-and-recovery.md)
 
 ## Open questions
 
