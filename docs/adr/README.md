@@ -33,6 +33,7 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 - [ADR-023: Persistence with EF Core and SQLite](0023-persistence-ef-core-sqlite.md)
 - [ADR-024: Stopwatch service and recovery after crash or sleep](0024-stopwatch-service-and-recovery.md)
 - [ADR-025: Desktop UI state, panel structure and dependency injection](0025-desktop-ui-state-and-di.md)
+- [ADR-026: Testing strategy](0026-testing-strategy.md)
 
 ## Open questions
 
