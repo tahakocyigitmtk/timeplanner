@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TimePlanner.Core/TimePlanner.Core.csproj" />
+    <Project Path="src/TimePlanner.Desktop/TimePlanner.Desktop.csproj" />
+    <Project Path="src/TimePlanner.Infrastructure/TimePlanner.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TimePlanner.Core.Tests/TimePlanner.Core.Tests.csproj" />
+  </Folder>
+</Solution>
