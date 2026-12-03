@@ -30,6 +30,7 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 - [ADR-020: Time storage, blocks and the active timer](0020-time-storage-blocks-and-active-timer.md)
 - [ADR-021: Domain model](0021-domain-model.md)
 - [ADR-022: Business rules live in the service layer](0022-business-rules-in-service-layer.md)
+- [ADR-023: Persistence with EF Core and SQLite](0023-persistence-ef-core-sqlite.md)
 
 ## Open questions
 
