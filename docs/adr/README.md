@@ -1,9 +1,9 @@
 # Architecture Decision Records (ADR)
 
-Product and UI design decisions of the Plan vs Actual app. Each decision is a separate file.
+Product, UI and architecture decisions of the Plan vs Actual app. Each decision is a separate file.
 
-- Scope: Product and UI design. Architecture and coding decisions are handled separately.
-- Source: Obsidian canvas, Figma draft (MainPanel, WeekPanel) and design discussions.
+- Scope: Product and UI design (ADR-001 to ADR-018), then architecture (ADR-019 onward).
+- Source: Obsidian canvas, Figma draft (MainPanel, WeekPanel) and design and architecture discussions.
 - Last updated: 3 December 2026
 
 ## Decisions
@@ -26,6 +26,9 @@ Product and UI design decisions of the Plan vs Actual app. Each decision is a se
 - [ADR-016: The plan of a finished day is frozen](0016-finished-day-plan-is-frozen.md)
 - [ADR-017: A block crossing midnight belongs to the day it started](0017-midnight-crossing-block-belongs-to-start-day.md)
 - [ADR-018: The week starts on Monday](0018-week-starts-on-monday.md)
+- [ADR-019: Solution layout and dependency direction](0019-solution-layout-and-dependency-direction.md)
+- [ADR-020: Time storage, blocks and the active timer](0020-time-storage-blocks-and-active-timer.md)
+- [ADR-021: Domain model](0021-domain-model.md)
 
 ## Open questions
 
