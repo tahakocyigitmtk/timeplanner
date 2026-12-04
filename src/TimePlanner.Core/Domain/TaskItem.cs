@@ -7,7 +7,7 @@ public class TaskItem
     public string Title { get; set; } = "";
     public int PlannedMinutes{ get; set; }
     public int? CategoryId{ get; set; }
-    public DateTime CreatedAtUtc{ get; set; }
+    public DateTime CreatedAtUtc{ get; private set; } = DateTime.UtcNow;
     public int PostponeCount{ get; set; }
     public bool IsLateAdded { get; set; }
 }
