@@ -16,7 +16,7 @@ All decisions are in `docs/adr` (index: `docs/adr/README.md`). Read the relevant
 - Product and score: ADR-001 (day-based plan), ADR-006 (score formula), ADR-008 (late-added tasks), ADR-015/016/017 (day end, frozen plan, midnight blocks).
 - Layout: ADR-019. Projects: `TimePlanner.Core`, `TimePlanner.Infrastructure`, `TimePlanner.Desktop`, `TimePlanner.Core.Tests`. Dependency direction: Desktop -> Core <- Infrastructure. Core must not reference any UI or database package.
 - Data and time: ADR-020 (UTC start, frozen `LocalDate`, `ActiveTimer`), ADR-021 (entities, `int` ids, minutes for plan and seconds for blocks).
-- Rules and services: ADR-022 (rules live in Core services, `IClock`, `Result` for expected failures, pure score calculator).
+- Rules and services: ADR-022 (rules live in Core services, `Result` for expected failures, pure score calculator), ADR-027 (day rules use `TimeProcess.IsDayFinished`, no `IClock`).
 - Persistence: ADR-023 (thin repository interfaces in Core, EF Core in Infrastructure, SQLite file in `%LocalAppData%`, auto-migrate at startup).
 - Stopwatch: ADR-024. Desktop state and DI: ADR-025 (`NavigationState`, `PanelState`, ViewModels only call services). Tests: ADR-026.
 
@@ -34,7 +34,7 @@ Open questions are listed at the end of `docs/adr/README.md`.
 
 - Everything in the repository is English: code, identifiers, commit messages, ADRs, docs. Code comments are in Turkish.
 - `README.md` (English) and `README.tr.md` (Turkish) must always be updated together.
-- New ADRs go to `docs/adr/00NN-short-title.md` (next number: 0027) and must be added to the index in `docs/adr/README.md`. Tell the developer when an ADR is added, because he keeps a Turkish summary outside the repository.
+- New ADRs go to `docs/adr/00NN-short-title.md` (next number: 0028) and must be added to the index in `docs/adr/README.md`. Tell the developer when an ADR is added, because he keeps a Turkish summary outside the repository.
 - Entities are plain data classes in `TimePlanner.Core/Domain`. Business rules are enforced in Core services, never in ViewModels or Infrastructure.
-- Never use `DateTime.Now` in Core; use `IClock`.
+- In Core, `DateTime.Now` is read only in `TimeProcess` (day rules, ADR-027); stored moments use `DateTime.UtcNow`. No `IClock`.
 - Tests: xUnit with plain assertions, Core rules only, in `TimePlanner.Core.Tests`.

@@ -4,7 +4,7 @@
 
 Her gün planladığın işlerle gerçekte yaptıklarını karşılaştıran ve plana ne kadar sadık kaldığını gösteren bir masaüstü uygulaması.
 
-> **Durum: tasarım ve mimari aşaması.** Henüz kod yok. Ürün, arayüz ve mimari kararları ADR olarak yazıldı (ADR-001 ile ADR-026 arası); sırada geliştirme var. ADR'ler İngilizce yazılmıştır.
+> **Durum: tasarım ve mimari aşaması.** Henüz kod yok. Ürün, arayüz ve mimari kararları ADR olarak yazıldı (ADR-001 ile ADR-027 arası); sırada geliştirme var. ADR'ler İngilizce yazılmıştır.
 
 ## Neden
 

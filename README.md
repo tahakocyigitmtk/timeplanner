@@ -2,7 +2,7 @@
 
 A desktop app that compares what you planned to do each day with what you actually did, and shows how closely you stick to your plan.
 
-> **Status: design and architecture phase.** No code yet. Product, UI and architecture decisions are written down as ADRs (ADR-001 to ADR-026); implementation starts next.
+> **Status: design and architecture phase.** No code yet. Product, UI and architecture decisions are written down as ADRs (ADR-001 to ADR-027); implementation starts next.
 
 ## Why
 

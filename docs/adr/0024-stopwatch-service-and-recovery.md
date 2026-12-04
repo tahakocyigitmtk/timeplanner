@@ -12,5 +12,5 @@
   - A ticking `TimerService` in Core. Rejected: refreshing the screen is a UI concern, and Core would need a timer and a clock loop.
   - Counting sleep time silently. Rejected: it could add hours of non-work to a block.
   - Detecting sleep through OS power events. Rejected for the MVP: not cross-platform; the tick gap is enough.
-- **Consequences:** Core stays free of timing loops and is easy to test with `IClock` (ADR-022). The recovery dialog is one shared piece of UI used for crash, sleep and manual restarts.
+- **Consequences:** Core stays free of timing loops and is easy to test (how time is read: ADR-027). The recovery dialog is one shared piece of UI used for crash, sleep and manual restarts.
 - **Also decided:** starting a stopwatch while another is active stops the active one first (creating its block) and starts the new one, in a single transaction (ADR-023).

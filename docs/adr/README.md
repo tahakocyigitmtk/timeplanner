@@ -4,7 +4,7 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 
 - Scope: Product and UI design (ADR-001 to ADR-018), then architecture (ADR-019 onward).
 - Source: Obsidian canvas, Figma draft (MainPanel, WeekPanel) and design and architecture discussions.
-- Last updated: 3 December 2026
+- Last updated: 4 December 2026
 
 ## Decisions
 
@@ -34,6 +34,7 @@ Product, UI and architecture decisions of the Plan vs Actual app. Each decision 
 - [ADR-024: Stopwatch service and recovery after crash or sleep](0024-stopwatch-service-and-recovery.md)
 - [ADR-025: Desktop UI state, panel structure and dependency injection](0025-desktop-ui-state-and-di.md)
 - [ADR-026: Testing strategy](0026-testing-strategy.md)
+- [ADR-027: Day rules use a static helper instead of IClock](0027-day-rules-use-static-helper-instead-of-iclock.md)
 
 ## Open questions
 

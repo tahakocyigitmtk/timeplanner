@@ -14,7 +14,7 @@
 - **Rules:**
   - The plan is entered in minutes. Blocks are stored in seconds. The score calculator converts the plan (`PlannedMinutes * 60`) and works in seconds. The conversion happens in one place in Core.
   - `IsLateAdded` is calculated once when the task is created and then frozen: it is true if the task is created after the end of its planned day (ADR-008, ADR-015). A frozen value does not change if the user's timezone changes.
-  - "Day is finished" is not stored. It is derived by comparing `Date` with today, using an `IClock` abstraction in Core so that ADR-016 can be tested.
+  - "Day is finished" is not stored. It is derived by comparing `Date` with today, using `TimeProcess.IsDayFinished` in Core (ADR-027).
   - The score uses `TaskItem.Date` (ADR-006, ADR-007), not `Block.LocalDate`. `Block.LocalDate` is informational: it records the day the work was actually done and is used to show the actual work time of a day.
   - The stopwatch can only be started on a task of today. Work on past days is added as a manual block (ADR-001). Because a block belongs to its start day (ADR-017), a stopwatch that runs past midnight needs no special rule.
 - **Deferred (Phase 3, sync):** `Guid` ids, `UpdatedAt` and soft delete. The MVP is local-only and uses `int` ids with hard delete. Moving to `Guid` later will need a data migration; this cost is accepted knowingly.
