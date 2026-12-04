@@ -1,22 +1,33 @@
-﻿using TimePlanner.Core.Domain;
-using TimePlanner.Core.Services;
+﻿using TimePlanner.Core.Services;
 
 namespace TimePlanner.Core.Tests;
 
 public class TimeTests
 {
-    private static TaskItem _tasksTrue() => new() { Id = 1, PlannedMinutes = 60, Date = DateOnly.FromDateTime(DateTime.Now) } ;
-    private static TaskItem _tasksFalse() => new() {Id = 12, PlannedMinutes = 60, Date = (new DateOnly(2026, 1, 10))};
+    // Tarihler bugüne göre hesaplanır, sabit tarih kullanılmaz (ADR-027).
+    private static DateOnly Today() => DateOnly.FromDateTime(DateTime.Now);
 
     [Fact]
-    private void TestFalseDate()
+    public void IsDayFinished_Yesterday_ReturnsTrue()
     {
-        Assert.False(TimeProcess.IsDayFinished(_tasksTrue().Date));
+        Assert.True(TimeProcess.IsDayFinished(Today().AddDays(-1)));
     }
 
     [Fact]
-    private void TestTrueDate()
+    public void IsDayFinished_LongAgo_ReturnsTrue()
     {
-        Assert.True(TimeProcess.IsDayFinished(_tasksFalse().Date));
+        Assert.True(TimeProcess.IsDayFinished(new DateOnly(2020, 1, 10)));
+    }
+
+    [Fact]
+    public void IsDayFinished_Today_ReturnsFalse()
+    {
+        Assert.False(TimeProcess.IsDayFinished(Today()));
+    }
+
+    [Fact]
+    public void IsDayFinished_Tomorrow_ReturnsFalse()
+    {
+        Assert.False(TimeProcess.IsDayFinished(Today().AddDays(1)));
     }
 }
