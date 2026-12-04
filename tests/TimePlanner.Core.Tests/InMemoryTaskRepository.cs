@@ -15,26 +15,32 @@ public class InMemoryTaskRepository : ITaskRepository
 
     public TaskItem? GetById(int id)
     {
-        TaskItem? taskItem = null;
-        foreach (var task in _tasks.Where(task => task.Id == id))
-        {
-            taskItem = task;
-        }
-
-        return taskItem;
+        return _tasks.FirstOrDefault(t => t.Id == id);
     }
 
     public void DeleteTask(int id)
     {
-        TaskItem? task = null;
-        foreach (var taskItem in _tasks.Where(taskItem => taskItem.Id == id))
-        {
-            task  = taskItem;
-        }
-
+        var task = GetById(id);
         if (task != null)
         {
             _tasks.Remove(task);
         }
+    }
+
+    // Id ve CreatedAtUtc kopyalanmaz: değişmemeleri gerekir.
+    public void UpdateTask(int id, TaskItem item)
+    {
+        var task = GetById(id);
+        if (task == null) return;
+
+        task.Title = item.Title;
+        task.Date = item.Date;
+        task.CategoryId = item.CategoryId;
+        task.PlannedMinutes = item.PlannedMinutes;
+    }
+
+    public DateOnly? GetDate(int id)
+    {
+        return GetById(id)?.Date;
     }
 }

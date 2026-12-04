@@ -8,7 +8,7 @@ public class InMemoryTest
     // bu yüzden her test boş bir repo ile başlar.
     private readonly InMemoryTaskRepository _repo = new();
 
-    private static TaskItem CreateTask(int id) => new() { Id = id, PlannedMinutes = 120 };
+    private static TaskItem CreateTask(int id) => new() { Id = id, PlannedMinutes = 120, Date = new DateOnly(2026, 12,4) };
 
     [Fact]
     public void AddTask_ThenGetById_ReturnsTheSameTask()
@@ -53,5 +53,47 @@ public class InMemoryTest
         _repo.DeleteTask(99);
 
         Assert.NotNull(_repo.GetById(1));
+    }
+
+    [Fact]
+    public void UpdateTask_ChangesPlannedMinutesAndTitle_KeepsId()
+    {
+        _repo.AddTask(CreateTask(1));
+        var changes = CreateTask(3);
+        changes.PlannedMinutes = 60;
+        changes.Title = "New title";
+
+        _repo.UpdateTask(1, changes);
+
+        var updated = _repo.GetById(1);
+        Assert.NotNull(updated);
+        Assert.Equal(60, updated.PlannedMinutes);
+        Assert.Equal("New title", updated.Title);
+        Assert.Equal(1, updated.Id);   // Id dışarıdan gelen nesneden kopyalanmaz
+    }
+
+    [Fact]
+    public void UpdateTask_MissingId_DoesNothing()
+    {
+        _repo.AddTask(CreateTask(1));
+
+        _repo.UpdateTask(99, CreateTask(99));
+
+        Assert.Null(_repo.GetById(99));
+        Assert.Equal(120, _repo.GetById(1)?.PlannedMinutes);
+    }
+
+    [Fact]
+    public void GetDate_ExistingId_ReturnsTaskDate()
+    {
+        _repo.AddTask(CreateTask(1));
+
+        Assert.Equal(new DateOnly(2026, 12, 4), _repo.GetDate(1));
+    }
+
+    [Fact]
+    public void GetDate_MissingId_ReturnsNull()
+    {
+        Assert.Null(_repo.GetDate(99));
     }
 }
